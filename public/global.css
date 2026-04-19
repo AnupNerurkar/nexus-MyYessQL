@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --text-primary: #0f0f0f;
+    --text-muted: #888;
+    --accent: #1a1a2e;
+    --accent-light: #eeeaf8;
+}
+
+* {
+    font-family: 'Inter', sans-serif !important;
+}
+
+body {
+    background-color: var(--bg) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', sans-serif !important;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* All cards/panels - targeting common Tailwind classes and generic selectors */
+.bg-white, 
+[class*="bg-white"],
+.bg-surface-white,
+.rounded-lg, 
+.rounded-xl, 
+.shadow-sm, 
+.shadow-md, 
+.shadow-lg,
+.shadow-xl,
+.card {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important;
+}
+
+/* All buttons */
+button, 
+.btn, 
+[class*="btn-"], 
+input[type="submit"], 
+input[type="button"] {
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Primary buttons - overriding specific Tailwind navy and blue colors */
+.bg-primary-navy, 
+.bg-accent-blue, 
+.bg-blue-600, 
+.bg-indigo-600,
+button[type="submit"] {
+    background-color: var(--accent) !important;
+    color: #fff !important;
+}
+
+.bg-primary-navy:hover, 
+.bg-accent-blue:hover, 
+.bg-blue-600:hover, 
+.bg-indigo-600:hover,
+button[type="submit"]:hover {
+    opacity: 0.88 !important;
+    transform: translateY(-1px);
+}
+
+/* All inputs */
+input:not([type="checkbox"]):not([type="radio"]), 
+select, 
+textarea {
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    background-color: #fafaf9 !important;
+    transition: border-color 0.2s, box-shadow 0.2s !important;
+    color: var(--text-primary) !important;
+    padding: 0.75rem 1rem !important;
+}
+
+input:focus, 
+select:focus, 
+textarea:focus {
+    border-color: var(--accent) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px var(--accent-light) !important;
+}
+
+/* Background content layering */
+main, body > div:not(#nexus-bg-container) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Animated Background Styles */
+#nexus-bg-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-shape {
+    position: absolute;
+    stroke: rgba(0,0,0,0.12); /* Increased from 0.045 */
+    stroke-width: 1.5px;
+    fill: none;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+@keyframes float1 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(30px, -50px) rotate(5deg); }
+    66% { transform: translate(-20px, 40px) rotate(-5deg); }
+}
+
+@keyframes float2 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    40% { transform: translate(-40px, 30px) rotate(-8deg); }
+    80% { transform: translate(20px, -60px) rotate(8deg); }
+}
+
+@keyframes float3 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(50px, 20px) rotate(10deg); }
+}
+
+@keyframes float4 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    45% { transform: translate(-30px, -40px) rotate(-12deg); }
+    90% { transform: translate(40px, 30px) rotate(12deg); }
+}
+
+/* Force text colors for labels and muted text */
+.text-text-secondary, .text-gray-500, .text-slate-500 {
+    color: var(--text-muted) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+}
+
+/* Specifically for the index.html navy background override */
+body.bg-primary-navy {
+    background-color: var(--bg) !important;
+}
+
+/* Phase 1 - Login Page (index.html) */
+
+.login-page main {
+    max-width: 440px !important;
+    animation: entranceFadeUp 0.5s ease-out forwards;
+}
+
+@keyframes entranceFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Brand Header */
+.login-page .text-center.mb-8 h1 {
+    font-size: 32px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.5px !important;
+    color: #0f0f0f !important;
+    margin-bottom: 0.25rem !important;
+}
+
+.login-page .text-center.mb-8 p {
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.14em !important;
+    color: var(--text-muted) !important;
+    margin-bottom: 0 !important;
+}
+
+/* Horizontal Rule Divider */
+.login-page .brand-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.5rem auto 0;
+    width: 100%;
+}
+
+/* Main Auth Card */
+.login-page .bg-white.rounded-lg {
+    border-radius: 12px !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 24px 80px rgba(10, 22, 40, 0.08), 0 8px 24px rgba(10, 22, 40, 0.04) !important;
+}
+
+/* Tabs */
+.login-page .flex.border-b {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.login-page .tab-active,
+.login-page .tab-inactive {
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    border-bottom: none !important;
+    padding: 1rem 0 !important;
+    background: transparent !important;
+    transition: color 0.25s ease !important;
+}
+
+.login-page .tab-active {
+    color: #0f0f0f !important;
+    position: relative;
+    font-weight: 600 !important;
+}
+
+.login-page .tab-inactive {
+    color: #bbb !important;
+    font-weight: 500 !important;
+}
+
+/* Active Indicator */
+.login-page .tab-active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #0f0f0f;
+    transition: all 0.25s ease;
+}
+
+/* Role Toggle */
+.login-page .bg-background-slate.p-1 {
+    background: #ebebeb !important;
+    border-radius: 8px !important;
+    padding: 4px !important;
+}
+
+.login-page #toggle-student,
+.login-page #toggle-staff {
+    border-radius: 6px !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    padding: 0.5rem !important;
+    transition: all 0.2s ease !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.login-page #toggle-student.bg-white,
+.login-page #toggle-staff.bg-white {
+    background: #0f0f0f !important;
+    color: #fff !important;
+}
+
+.login-page #toggle-student:not(.bg-white),
+.login-page #toggle-staff:not(.bg-white) {
+    background: transparent !important;
+    color: #999 !important;
+}
+
+/* Inputs & Labels */
+.login-page label {
+    font-size: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+}
+
+.login-page input,
+.login-page select {
+    background: #fafaf9 !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+}
+
+.login-page input:focus,
+.login-page select:focus {
+    box-shadow: 0 0 0 3px rgba(26,26,46,0.08) !important;
+    border-color: var(--border) !important;
+}
+
+/* Submit Button - Enhanced with Pulse */
+.login-page button[type="submit"] {
+    width: 100% !important;
+    background: #0f0f0f !important;
+    color: #fff !important;
+    height: 48px !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    transition: all 0.2s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-page button[type="submit"]:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}
+
+.login-page button[type="submit"]::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.login-page button[type="submit"]:active::after {
+    opacity: 1;
+}
+
+/* Status Orbital Animation */
+@keyframes orbitalPulse {
+    0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(26,99,235, 0.4); }
+    70% { transform: scale(1.05); opacity: 0.8; box-shadow: 0 0 0 8px rgba(26,99,235, 0); }
+    100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(26,99,235, 0); }
+}
+
+.status-orbital {
+    width: 8px;
+    height: 8px;
+    background: #2563EB;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    animation: orbitalPulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+/* Reactive Input States */
+.login-page .space-y-2 {
+    transition: transform 0.2s ease;
+}
+
+.login-page .space-y-2:focus-within {
+    transform: translateX(4px);
+}
+
+.login-page input:focus {
+    background: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(26,99,235,0.06) !important;
+    border-color: #2563EB !important;
+}
+
+/* Tab Indicator Slide Animation */
+.login-page .flex.border-b {
+    position: relative;
+}
+
+/* Entrance Animation for Card Content */
+.login-page section {
+    animation: contentFade 0.4s ease-out forwards;
+}
+
+@keyframes contentFade {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
